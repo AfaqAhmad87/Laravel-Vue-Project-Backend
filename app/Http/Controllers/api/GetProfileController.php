@@ -27,7 +27,6 @@ public function update(Request $request,$id){
 
     $validated=$request->validate([
         'name'=>'required',
-
         'description'=>'required',
         'age'=>'required|numeric'
 
@@ -39,7 +38,12 @@ public function update(Request $request,$id){
         'date'=>$profiles
     ],200);
 }
-
+public function edit($id){
+   $profile=Profile::find($id);
+   return response()->json([
+    'data'=>$profile
+   ],200);
+}
 
 public function delete($id){
 $delete=Profile::find($id);
